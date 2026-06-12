@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hugo Dain — Concepteur Designer UI · LVL 6</title>
+<meta name="description" content="CV interactif de Hugo Dain, concepteur designer UI à La Réunion, présenté sous forme de fiche de personnage de rogue-like.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -13,40 +14,45 @@
     --panel2:#241D4E;
     --ink:#EDEAFF;         /* parchemin lunaire */
     --dim:#9D94C9;         /* texte secondaire */
-    --violet:#8B6CFF;      /* mana — couleur fétiche d'Hugo */
+    --violet:#A795FF;      /* mana — couleur fétiche d'Hugo */
     --gold:#FFC857;        /* loot */
     --teal:#3FE0C5;        /* XP */
     --line:#37306B;
   }
   *{margin:0;padding:0;box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
   body{
     background:#0A0820;
     font-family:"Space Grotesk",sans-serif;
     color:var(--ink);
     display:flex;justify-content:center;
-    padding:16px;
+    padding:8px;
   }
   .page{
-    width:210mm;min-height:297mm;
+    width:100%;max-width:210mm;
     background:
       radial-gradient(ellipse 80% 50% at 50% -10%, #2A2160 0%, transparent 60%),
       var(--bg);
-    padding:11mm 11mm 9mm;
+    padding:5mm 4mm;
     position:relative;
     box-shadow:0 8px 40px rgba(0,0,0,.6);
   }
   /* cadre pixel du parchemin */
   .page::before{
-    content:"";position:absolute;inset:5mm;pointer-events:none;
+    content:"";position:absolute;inset:2mm;pointer-events:none;
     border:2px solid var(--line);
     outline:2px solid var(--bg);
     box-shadow:0 0 0 4px var(--line) inset;
     clip-path:polygon(0 8px,8px 8px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 8px),0 calc(100% - 8px));
   }
   .px{font-family:"Press Start 2P",monospace;line-height:1.6}
+  a.contact{color:inherit;text-decoration:none;border-bottom:1px dashed var(--gold)}
+  a.contact:hover,a.contact:focus-visible{color:var(--gold)}
+  a.contact:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+  :focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 
   /* ===== HEADER ===== */
-  header{display:flex;align-items:center;gap:7mm;margin-bottom:6mm;position:relative;z-index:1}
+  header{display:flex;align-items:center;gap:4mm;margin-bottom:5mm;position:relative;z-index:1;flex-wrap:wrap}
   .avatar{
     width:24mm;height:24mm;flex:none;display:grid;place-items:center;
     background:var(--panel2);
@@ -55,7 +61,9 @@
     image-rendering:pixelated;
   }
   .avatar svg{width:18mm;height:18mm}
-  .id h1{font-size:26pt;font-weight:700;letter-spacing:.5px}
+  .id{min-width:0}
+  .id h1{font-size:clamp(17pt,6vw,26pt);font-weight:700;letter-spacing:.5px}
+  .id .classe{word-break:break-word}
   .id .classe{color:var(--violet);font-size:8pt;margin-top:2mm}
   .id .loc{color:var(--dim);font-size:9.5pt;margin-top:1.5mm}
   .lvl{
@@ -64,7 +72,7 @@
     box-shadow:4px 4px 0 #000;padding:4mm 5mm;
   }
   .lvl .n{font-size:20pt;color:var(--gold)}
-  .lvl .t{font-size:5pt;color:var(--dim);margin-top:2mm;letter-spacing:1px}
+  .lvl .t{font-size:6pt;color:var(--dim);margin-top:2mm;letter-spacing:1px}
 
   /* ===== QUÊTE ACTIVE ===== */
   .quest-banner{
@@ -72,28 +80,33 @@
     border:2px solid var(--gold);background:linear-gradient(90deg,#2B2040,#1C163E);
     padding:3.5mm 5mm;margin-bottom:6mm;display:flex;align-items:center;gap:4mm;
   }
-  .quest-banner .tag{font-size:6pt;color:var(--gold);flex:none}
+  .quest-banner .tag{font-size:7pt;color:var(--gold);flex:none}
   .quest-banner p{font-size:10pt}
   .quest-banner strong{color:var(--gold)}
   .blink{animation:blink 1.2s steps(2) infinite}
   @keyframes blink{50%{opacity:0}}
 
   /* ===== GRID ===== */
-  .grid{display:grid;grid-template-columns:1fr 64mm;gap:6mm;position:relative;z-index:1}
+  .grid{display:grid;grid-template-columns:1fr;gap:5mm;position:relative;z-index:1}
 
+  h2.sec-title{font-weight:400;margin:0}
   .sec-title{font-size:7pt;color:var(--violet);margin-bottom:3.5mm;display:flex;align-items:center;gap:3mm}
   .sec-title::after{content:"";flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 10px)}
-  .panel{background:var(--panel);border:2px solid var(--line);padding:4.5mm;margin-bottom:5mm}
+  .panel{background:var(--panel);border:2px solid var(--line);padding:4mm;margin-bottom:5mm}
+  main .panel:last-child,aside .panel:last-child{margin-bottom:0}
+  aside{margin-top:0}
+  .grid aside .panel:first-child{margin-top:0}
+  @media (max-width:759px){main .panel:last-child{margin-bottom:5mm}}
 
   /* ===== QUÊTES (expériences) ===== */
   .quest{padding:3.5mm 0;border-bottom:1px dashed var(--line)}
   .quest:last-child{border-bottom:none;padding-bottom:1mm}
   .quest .top{display:flex;align-items:baseline;gap:3mm}
   .quest h3{font-size:10.5pt;font-weight:700}
-  .quest .xp{margin-left:auto;font-size:6pt;color:var(--teal);flex:none}
+  .quest .xp{margin-left:auto;font-size:7pt;color:var(--teal);flex:none}
   .quest .meta{font-size:8.5pt;color:var(--gold);margin-top:1mm}
   .quest p{font-size:9pt;color:var(--dim);margin-top:1.5mm;line-height:1.45}
-  .done{font-size:6pt;color:var(--teal)}
+  .done{font-size:7pt;color:var(--teal)}
 
   /* ===== GRIMOIRE (formation) ===== */
   .spell{display:flex;gap:3mm;padding:2.5mm 0;border-bottom:1px dashed var(--line);align-items:baseline}
@@ -101,7 +114,7 @@
   .spell .rune{color:var(--gold);font-size:8pt;flex:none}
   .spell b{font-size:9.5pt;display:block}
   .spell span{font-size:8.5pt;color:var(--dim)}
-  .badge-cours{font-size:5.5pt;color:var(--bg);background:var(--teal);padding:1mm 1.5mm;margin-left:2mm;vertical-align:1px}
+  .badge-cours{font-size:6.5pt;color:var(--bg);background:var(--teal);padding:1mm 1.5mm;margin-left:2mm;vertical-align:1px}
 
   /* ===== STATS ===== */
   .stat{margin-bottom:3mm}
@@ -109,7 +122,7 @@
   .stat .lbl span:last-child{color:var(--dim);font-size:7.5pt}
   .bar{display:flex;gap:1.2mm}
   .seg{flex:1;height:3.2mm;background:var(--panel2);border:1px solid var(--line)}
-  .seg.f{background:var(--violet);border-color:var(--violet);box-shadow:0 0 4px rgba(139,108,255,.55)}
+  .seg.f{background:var(--violet);border-color:var(--violet);box-shadow:0 0 4px rgba(167,149,255,.55)}
   .seg.g{background:var(--gold);border-color:var(--gold);box-shadow:0 0 4px rgba(255,200,87,.55)}
 
   /* ===== INVENTAIRE ===== */
@@ -135,13 +148,26 @@
     border:2px solid var(--violet);background:var(--panel);
     padding:3.5mm 5mm;display:flex;align-items:center;gap:5mm;flex-wrap:wrap;
   }
-  footer .cta{font-size:6.5pt;color:var(--violet);flex:none}
-  footer .co{font-size:9.5pt;display:flex;gap:4mm;flex-wrap:wrap}
+  footer .cta{font-size:7.5pt;color:var(--violet);flex:none}
+  footer .co{font-size:9.5pt;display:flex;gap:3mm 5mm;flex-wrap:wrap;align-items:baseline}
   footer .co span b{color:var(--gold);font-weight:500}
+
+  /* ===== >= 760px : mise en page A4 deux colonnes ===== */
+  @media (min-width:760px){
+    body{padding:16px}
+    .page{padding:11mm 11mm 9mm;min-height:297mm}
+    .page::before{inset:5mm}
+    .grid{grid-template-columns:1fr 64mm;gap:6mm}
+    header{gap:7mm;margin-bottom:6mm;flex-wrap:nowrap}
+    .panel{padding:4.5mm}
+  }
 
   @media print{
     body{padding:0;background:var(--bg)}
-    .page{box-shadow:none;width:auto;min-height:auto}
+    .page{box-shadow:none;width:auto;max-width:none;min-height:auto;padding:11mm 11mm 9mm}
+    .page::before{inset:5mm}
+    .grid{grid-template-columns:1fr 64mm;gap:6mm}
+    header{gap:7mm;flex-wrap:nowrap}
     .blink{animation:none}
     @page{size:A4;margin:0}
   }
@@ -180,7 +206,7 @@
   </header>
 
   <div class="quest-banner">
-    <span class="tag px blink">&#9654; QUÊTE ACTIVE</span>
+    <span class="tag px blink"><span aria-hidden="true">&#9654;</span> QUÊTE ACTIVE</span>
     <p>Recherche une <strong>alternance en Conception &amp; Design UI</strong> — prêt à rejoindre votre guilde pour transformer des besoins utilisateurs en interfaces qui font gagner des points d'expérience.</p>
   </div>
 
@@ -188,14 +214,14 @@
     <!-- ============ COLONNE PRINCIPALE ============ -->
     <main>
       <div class="panel">
-        <div class="sec-title px">&#9876; JOURNAL DE QUÊTES — EXPÉRIENCES</div>
+        <h2 class="sec-title px"><span aria-hidden="true">&#9876;</span> JOURNAL DE QUÊTES — EXPÉRIENCES</h2>
 
         <div class="quest">
           <div class="top">
             <h3>Hackathon PimpMyApp · EDF Réunion &times; Orange Digital Center</h3>
             <span class="xp px">+500 XP</span>
           </div>
-          <div class="meta">UI Designer · 2025 · <span class="done px">&#10004; BOSS VAINCU</span></div>
+          <div class="meta">UI Designer · 2025 · <span class="done px"><span aria-hidden="true">&#10004;</span> BOSS VAINCU</span></div>
           <p>Défi du chèque énergie : sprint design en équipe, recueil du besoin, maquettage et prototypage de la solution, puis pitch final devant un jury de professionnels et d'EDF Réunion.</p>
         </div>
 
@@ -204,7 +230,7 @@
             <h3>NMC MSO — Site vitrine WordPress</h3>
             <span class="xp px">+300 XP</span>
           </div>
-          <div class="meta">Concepteur intégrateur web (stage) · 2022 · <span class="done px">&#10004; TERMINÉE</span></div>
+          <div class="meta">Concepteur intégrateur web (stage) · 2022 · <span class="done px"><span aria-hidden="true">&#10004;</span> TERMINÉE</span></div>
           <p>Réalisation du site vitrine de l'entreprise : intégration de la maquette, personnalisation du thème et mise en ligne.</p>
         </div>
 
@@ -213,58 +239,58 @@
             <h3>Direction Régionale Pôle Emploi</h3>
             <span class="xp px">+800 XP</span>
           </div>
-          <div class="meta">Développeur back-end (alternance 8 mois) · 2021 · <span class="done px">&#10004; TERMINÉE</span></div>
+          <div class="meta">Développeur back-end (alternance 8 mois) · 2021 · <span class="done px"><span aria-hidden="true">&#10004;</span> TERMINÉE</span></div>
           <p>Développement et maintenance de traitements de données avec SAS (Enterprise Guide) et VBA Excel — la rigueur du donjon data.</p>
         </div>
       </div>
 
       <div class="panel">
-        <div class="sec-title px">&#128214; GRIMOIRE — FORMATION</div>
+        <h2 class="sec-title px"><span aria-hidden="true">&#128214;</span> GRIMOIRE — FORMATION</h2>
         <div class="spell">
-          <span class="rune px">&#10022;</span>
+          <span class="rune px" aria-hidden="true">&#10022;</span>
           <div><b>Titre Professionnel Concepteur Designer UI — Niveau 6<span class="badge-cours px">EN COURS</span></b>
           <span>2025–2026 · Conception d'interfaces, prototypage, intégration, CMS, SEO &amp; webmarketing</span></div>
         </div>
         <div class="spell">
-          <span class="rune px">&#10022;</span>
+          <span class="rune px" aria-hidden="true">&#10022;</span>
           <div><b>Certificat ISTQB — Testeur logiciel &amp; assurance qualité</b>
           <span>Simplon · 2024 — le sort anti-bugs</span></div>
         </div>
         <div class="spell">
-          <span class="rune px">&#10022;</span>
+          <span class="rune px" aria-hidden="true">&#10022;</span>
           <div><b>Titre Professionnel Développeur Web / Web Mobile</b>
           <span>Simplon · 2024</span></div>
         </div>
       </div>
 
       <div class="panel" style="margin-bottom:0">
-        <div class="sec-title px">&#127918; QUÊTES ANNEXES — À CÔTÉ DU DONJON</div>
-        <div class="side"><span class="ico px">&#9670;</span><span><b>Rogue-like</b> — fan du genre : chaque run est un nouveau prototype, chaque mort une itération. Le design par l'échec rapide, je connais.</span></div>
-        <div class="side"><span class="ico px">&#9670;</span><span><b>Rap US</b> — l'oreille pour le rythme, le flow et la punchline. Utile pour les micro-interactions et les accroches.</span></div>
-        <div class="side"><span class="ico px">&#9670;</span><span><b>Veille tech</b> — toujours en train d'explorer la prochaine salle : nouvelles technos, nouveaux outils.</span></div>
+        <h2 class="sec-title px"><span aria-hidden="true">&#127918;</span> QUÊTES ANNEXES — À CÔTÉ DU DONJON</h2>
+        <div class="side"><span class="ico px" aria-hidden="true">&#9670;</span><span><b>Rogue-like</b> — fan du genre : chaque run est un nouveau prototype, chaque mort une itération. Le design par l'échec rapide, je connais.</span></div>
+        <div class="side"><span class="ico px" aria-hidden="true">&#9670;</span><span><b>Rap US</b> — l'oreille pour le rythme, le flow et la punchline. Utile pour les micro-interactions et les accroches.</span></div>
+        <div class="side"><span class="ico px" aria-hidden="true">&#9670;</span><span><b>Veille tech</b> — toujours en train d'explorer la prochaine salle : nouvelles technos, nouveaux outils.</span></div>
       </div>
     </main>
 
     <!-- ============ COLONNE STATS ============ -->
     <aside>
       <div class="panel">
-        <div class="sec-title px">&#9881; STATS</div>
-        <div class="stat"><div class="lbl"><span>Figma · Prototypage</span><span>8/10</span></div>
-          <div class="bar"><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg"></div><div class="seg"></div></div></div>
-        <div class="stat"><div class="lbl"><span>HTML · CSS</span><span>8/10</span></div>
-          <div class="bar"><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg"></div><div class="seg"></div></div></div>
-        <div class="stat"><div class="lbl"><span>WordPress · Elementor</span><span>8/10</span></div>
-          <div class="bar"><div class="seg g"></div><div class="seg g"></div><div class="seg g"></div><div class="seg g"></div><div class="seg g"></div><div class="seg g"></div><div class="seg g"></div><div class="seg g"></div><div class="seg"></div><div class="seg"></div></div></div>
-        <div class="stat"><div class="lbl"><span>JavaScript · jQuery</span><span>7/10</span></div>
-          <div class="bar"><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div></div></div>
-        <div class="stat"><div class="lbl"><span>React · Tailwind</span><span>6/10</span></div>
-          <div class="bar"><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div></div></div>
-        <div class="stat" style="margin-bottom:0"><div class="lbl"><span>SEO · Webmarketing</span><span>6/10</span></div>
-          <div class="bar"><div class="seg g"></div><div class="seg g"></div><div class="seg g"></div><div class="seg g"></div><div class="seg g"></div><div class="seg g"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div></div></div>
+        <h2 class="sec-title px"><span aria-hidden="true">&#9881;</span> STATS</h2>
+        <div class="stat"><div class="lbl"><span>Figma · Prototypage</span><span aria-label="niveau 8 sur 10">8/10</span></div>
+          <div class="bar" aria-hidden="true"><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg"></div><div class="seg"></div></div></div>
+        <div class="stat"><div class="lbl"><span>HTML · CSS</span><span aria-label="niveau 8 sur 10">8/10</span></div>
+          <div class="bar" aria-hidden="true"><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg"></div><div class="seg"></div></div></div>
+        <div class="stat"><div class="lbl"><span>WordPress · Elementor</span><span aria-label="niveau 8 sur 10">8/10</span></div>
+          <div class="bar" aria-hidden="true"><div class="seg g"></div><div class="seg g"></div><div class="seg g"></div><div class="seg g"></div><div class="seg g"></div><div class="seg g"></div><div class="seg g"></div><div class="seg g"></div><div class="seg"></div><div class="seg"></div></div></div>
+        <div class="stat"><div class="lbl"><span>JavaScript · jQuery</span><span aria-label="niveau 7 sur 10">7/10</span></div>
+          <div class="bar" aria-hidden="true"><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div></div></div>
+        <div class="stat"><div class="lbl"><span>React · Tailwind</span><span aria-label="niveau 6 sur 10">6/10</span></div>
+          <div class="bar" aria-hidden="true"><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg f"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div></div></div>
+        <div class="stat" style="margin-bottom:0"><div class="lbl"><span>SEO · Webmarketing</span><span aria-label="niveau 6 sur 10">6/10</span></div>
+          <div class="bar" aria-hidden="true"><div class="seg g"></div><div class="seg g"></div><div class="seg g"></div><div class="seg g"></div><div class="seg g"></div><div class="seg g"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div></div></div>
       </div>
 
       <div class="panel">
-        <div class="sec-title px">&#127890; INVENTAIRE</div>
+        <h2 class="sec-title px"><span aria-hidden="true">&#127890;</span> INVENTAIRE</h2>
         <div class="inv">
           <span class="item rare">Figma</span>
           <span class="item rare">WordPress</span>
@@ -285,7 +311,7 @@
       </div>
 
       <div class="panel" style="margin-bottom:0">
-        <div class="sec-title px">&#10024; TRAITS</div>
+        <h2 class="sec-title px"><span aria-hidden="true">&#10024;</span> TRAITS</h2>
         <div class="trait"><span>Patience</span><span class="mod px">+3</span></div>
         <div class="trait"><span>Persévérance</span><span class="mod px">+3</span></div>
         <div class="trait"><span>Curiosité</span><span class="mod px">+2</span></div>
@@ -295,11 +321,11 @@
   </div>
 
   <footer>
-    <span class="cta px">&#9654; REJOINDRE LA PARTIE</span>
+    <span class="cta px"><span aria-hidden="true">&#9654;</span> REJOINDRE LA PARTIE</span>
     <div class="co">
-      <span><b>&#9742;</b> 06 93 83 03 03</span>
-      <span><b>&#9993;</b> hugo.dain@outlook.com</span>
-      <span><b>&#9873;</b> Le Port, La Réunion</span>
+      <span><b aria-hidden="true">&#9742;</b> <a class="contact" href="tel:+262693830303">06 93 83 03 03</a></span>
+      <span><b aria-hidden="true">&#9993;</b> <a class="contact" href="mailto:hugo.dain@outlook.com">hugo.dain@outlook.com</a></span>
+      <span><b aria-hidden="true">&#9873;</b> Le Port, La Réunion</span>
     </div>
   </footer>
 
